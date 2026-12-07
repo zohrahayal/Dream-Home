@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lighting="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DREAM HOME — Bespoke Architecture & Minimalist Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Notification Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Utility & Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Dream Home Flagship">
+        <span class="brand-title">DREAM HOME</span>
+        <span class="brand-sub">CASABLANCA · ATELIER</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#collection" class="nav-link">Collection</a>
+        <a href="#atelier-gallery" class="nav-link">Spaces</a>
+        <a href="#client-dashboard" class="nav-link">Studio Ledger</a>
+        <button type="button" class="nav-link nav-btn" id="open-admin-btn">Admin Console</button>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Day / Night Lighting Preview Toggle -->
+        <button
+          type="button"
+          class="control-pill lighting-toggle"
+          id="lighting-toggle"
+          title="Switch Architectural Lighting (Daylight vs 2400K Warm Evening)"
+          aria-pressed="false"
+        >
+          <span class="lighting-dot"></span>
+          <span id="lighting-label">Daylight 5600K</span>
+        </button>
+
+        <!-- Dark / Light Interface Theme Toggle -->
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle Dark Mode"
+          title="Toggle UI Dark Mode"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Auth Button -->
+        <button type="button" class="icon-btn" id="auth-trigger-btn" aria-label="Account Access">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="user-badge-name" id="header-user-name">Sign In</span>
+        </button>
+
+        <!-- Shopping Bag Trigger -->
+        <button type="button" class="icon-btn cart-trigger" id="cart-trigger-btn" aria-label="Open Acquisition Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Scale Architectural Hero Showcase -->
+    <section class="hero-section" id="hero">
+      <div class="hero-media-frame">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85"
+          alt="Monolithic limestone and cedar villa interior overlooking serene courtyard"
+          class="hero-image"
+          id="hero-image"
+        />
+        <div class="hero-lighting-wash" aria-hidden="true"></div>
+        <div class="hero-gradient-mask" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-content reveal-up">
+        <p class="eyebrow">COLLECTION IV · MONOLITHIC LIVING</p>
+        <h1 class="hero-headline">Quiet Architecture.<br />Tactile Permanence.</h1>
+        <p class="hero-description">
+          Sculptural furnishings, hand-troweled tadelakt surfaces, and architectural lighting calibrated for serene private residences.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-primary">Explore Pieces</a>
+          <button type="button" class="btn btn-glass" id="hero-lighting-btn">
+            Preview 2400K Evening Glow
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-metrics-bar">
+        <div class="metric-cell">
+          <span class="metric-label">LIGHTING CALIBRATION</span>
+          <span class="metric-value" id="hero-kelvin-readout">Natural Daylight · 5600K</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">ATELIER ORIGIN</span>
+          <span class="metric-value">Atlas Limestone & Smoked Cedar</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">COMMISSION CURRENCY</span>
+          <span class="metric-value">Moroccan Dirham (MAD)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & Curated Catalog Section -->
+    <section class="section-container" id="collection">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">CURATED OBJECTS & ARCHITECTURAL ELEMENTS</p>
+          <h2 class="section-title">The Residence Catalog</h2>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="catalog-search"
+              placeholder="Search travertine, lighting, sofas, cedar..."
+              aria-label="Search pieces"
+            />
+          </div>
+
+          <select id="sort-select" class="minimal-select" aria-label="Sort catalog">
+            <option value="featured">Curated Order</option>
+            <option value="price-asc">Price: Low to High (MAD)</option>
+            <option value="price-desc">Price: High to Low (MAD)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="filter-tabs" id="category-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-category="All">All Pieces</button>
+        <button type="button" class="filter-tab" data-category="Living">Living</button>
+        <button type="button" class="filter-tab" data-category="Lighting">Lighting</button>
+        <button type="button" class="filter-tab" data-category="Dining">Dining</button>
+        <button type="button" class="filter-tab" data-category="Surfaces">Architectural Surfaces</button>
+      </div>
+
+      <!-- Product Grid (Populated via JS & LocalStorage DB) -->
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state hidden" id="empty-search-state">
+        <p>No architectural pieces match your active filter criteria.</p>
+        <button type="button" class="btn btn-outline" id="reset-filters-btn">Reset Search & Filters</button>
+      </div>
+    </section>
+
+    <!-- Architectural Image Gallery (Lightbox Enabled) -->
+    <section class="section-container gallery-section" id="atelier-gallery">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">SPATIAL STUDIES</p>
+          <h2 class="section-title">Commissioned Residences</h2>
+        </div>
+        <p class="section-note">Select any spatial study to inspect material palettes and daylight/evening contrast.</p>
+      </div>
+
+      <div class="editorial-gallery" id="editorial-gallery">
+        <figure class="gallery-tile tile-large reveal-up" data-index="0">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Villa Anfa Living Pavilion" loading="lazy" />
+          <div class="tile-lighting-tint"></div>
+          <figcaption>
+            <span class="caption-tag">01 / ANFA PAVILION</span>
+            <h3>Sunken Limestone Salon</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-tile reveal-up" data-index="1">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85" alt="Minimalist Travertine Kitchen" loading="lazy" />
+          <div class="tile-lighting-tint"></div>
+          <figcaption>
+            <span class="caption-tag">02 / PALMERAIE RESIDENCE</span>
+            <h3>Monolithic Travertine Culinary Block</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-tile reveal-up" data-index="2">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85" alt="Private Gallery Corridor" loading="lazy" />
+          <div class="tile-lighting-tint"></div>
+          <figcaption>
+            <span class="caption-tag">03 / RABAT COURTYARD</span>
+            <h3>2400K Warm Alabaster Gallery</h3>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Interactive Studio & Valuation Dashboard -->
+    <section class="section-container dashboard-section" id="client-dashboard">
+      <div class="section-header reveal-up">
+        <div>
+          <p class="eyebrow">INTERACTIVE STUDIO LEDGER</p>
+          <h2 class="section-title">Residence Specification & Budget Estimator</h2>
+        </div>
+      </div>
+
+      <div class="interactive-dashboard-grid">
+        <!-- Real-Time KPI Cards -->
+        <div class="kpi-stack">
+          <div class="kpi-card">
+            <span class="kpi-label">CATALOG INVENTORY VALUE</span>
+            <strong class="kpi-number" id="dash-total-catalog-value">0 MAD</strong>
+            <span class="kpi-sub" id="dash-sku-count">0 active bespoke editions</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">CURRENT BAG ALLOCATION</span>
+            <strong class="kpi-number" id="dash-cart-value">0 MAD</strong>
+            <span class="kpi-sub" id="dash-cart-items">0 pieces selected</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">COMPLETED ORDERS (DB)</span>
+            <strong class="kpi-number" id="dash-orders-count">0</strong>
+            <span class="kpi-sub" id="dash-orders-revenue">0 MAD settled</span>
+          </div>
+        </div>
+
+        <!-- Interactive Category Allocation Chart & Spatial Planner -->
+        <div class="analytics-panel">
+          <div class="panel-header">
+            <h3>Category Investment Distribution (MAD)</h3>
+            <span class="badge-live">LIVE DB SYNC</span>
+          </div>
+          <div class="bar-chart-container" id="category-chart"></div>
+
+          <div class="spatial-estimator">
+            <div class="estimator-row">
+              <label for="area-slider">Residence Floor Area: <strong id="area-readout">240 m²</strong></label>
+              <input type="range" id="area-slider" min="80" max="850" step="10" value="240" />
+            </div>
+            <div class="estimator-summary">
+              <span>Estimated Turnkey Architectural Furnishing Guide:</span>
+              <strong id="turnkey-estimate">432,000 MAD</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Redesigned Multi-Column Architectural Footer with Social Links -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <span class="brand-title">DREAM HOME</span>
+          <p class="footer-copy">
+            Bespoke architectural commissions, hand-quarried stone editions, and calibrated warm lighting crafted for private residences.
+          </p>
+          <div class="footer-lighting-note">
+            <span>Lighting Calibration:</span>
+            <strong id="footer-lighting-status">5600K Daylight</strong>
+          </div>
+          <div class="footer-social-row" aria-label="Social Media Links">
+            <a href="https://www.instagram.com/dreamhome.ma/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Dream Home on Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.facebook.com/dreamhome.ma/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Dream Home on Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-col-heading">Navigation</h4>
+          <ul class="footer-link-list">
+            <li><a href="#hero">Flagship Overview</a></li>
+            <li><a href="#collection">Residence Catalog</a></li>
+            <li><a href="#atelier-gallery">Spatial Studies</a></li>
+            <li><a href="#client-dashboard">Studio Ledger</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h4 class="footer-col-heading">Atelier & Showrooms</h4>
+          <ul class="footer-link-list">
+            <li>Boulevard d'Anfa, Casablanca</li>
+            <li>Rue de la Liberté, Guéliz · Marrakech</li>
+            <li>By Private Appointment · Mon–Sat</li>
+            <li>concierge@dreamhome.ma</li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h4 class="footer-col-heading">Private Monograph Dispatch</h4>
+          <p class="footer-newsletter-desc">Receive seasonal edition releases and architectural notes in MAD.</p>
+          <form class="footer-newsletter-form" id="footer-newsletter-form">
+            <input
+              type="email"
+              id="footer-newsletter-email"
+              required
+              placeholder="Enter email address"
+              aria-label="Newsletter email address"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>&copy; 2026 DREAM HOME ATELIER. All rights reserved.</span>
+        <div class="footer-bottom-right">
+          <a href="https://www.instagram.com/dreamhome.ma/" target="_blank" rel="noopener noreferrer" class="footer-inline-link">Instagram</a>
+          <span>&middot;</span>
+          <a href="https://www.facebook.com/dreamhome.ma/" target="_blank" rel="noopener noreferrer" class="footer-inline-link">Facebook</a>
+          <span>&middot;</span>
+          <span>Currency: Moroccan Dirham (MAD)</span>
+          <span>&middot;</span>
+          <button type="button" class="footer-inline-btn" id="footer-admin-link">Admin Console</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Detail & Swatch Inspection Modal -->
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="modal-card product-modal-card">
+      <button type="button" class="modal-close" id="close-product-modal" aria-label="Close modal">&times;</button>
+      <div class="product-modal-grid">
+        <div class="modal-visual">
+          <img id="modal-product-img" src="" alt="" />
+          <div class="modal-lighting-tint"></div>
+          <span class="modal-lighting-badge" id="modal-lighting-tag">5600K Daylight</span>
+          <div class="modal-thumbs-strip" id="modal-thumbs-strip"></div>
+        </div>
+        <div class="modal-details">
+          <p class="eyebrow" id="modal-product-category">CATEGORY</p>
+          <h2 id="modal-product-title">Piece Title</h2>
+          <p class="modal-price" id="modal-product-price">0 MAD</p>
+          <p class="modal-desc" id="modal-product-desc"></p>
+
+          <div class="modal-swatch-block">
+            <span class="swatch-heading">Select Material Finish &amp; Color: <strong id="modal-selected-finish">Standard</strong></span>
+            <div class="swatch-row" id="modal-swatch-row"></div>
+          </div>
+
+          <div class="modal-specs" id="modal-product-specs"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary full-width" id="modal-add-to-cart">
+              Add to Acquisition Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Gallery Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <button type="button" class="modal-close" id="close-lightbox-btn" aria-label="Close gallery">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-tint"></div>
+      <div class="lightbox-caption">
+        <span id="lightbox-tag"></span>
+        <h3 id="lightbox-title"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <aside class="drawer-backdrop hidden" id="cart-drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">PRIVATE CLIENT</p>
+          <h3>Acquisition Bag</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-cart-btn" aria-label="Close bag">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container"></div>
+
+      <div class="drawer-footer">
+        <div class="totals-row">
+          <span>White-Glove Delivery (Morocco)</span>
+          <span>Complimentary</span>
+        </div>
+        <div class="totals-row total-main">
+          <span>Total Allocation</span>
+          <strong id="cart-subtotal">0 MAD</strong>
+        </div>
+        <button type="button" class="btn btn-primary full-width" id="checkout-btn">
+          Confirm Residence Commission
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Login / Register Modal -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true">
+    <div class="modal-card auth-modal-card">
+      <button type="button" class="modal-close" id="close-auth-btn" aria-label="Close account modal">&times;</button>
+      <div id="auth-logged-out-view">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Create Client Account</button>
+        </div>
+
+        <form id="auth-form" class="stacked-form">
+          <div class="form-group hidden" id="auth-name-group">
+            <label for="auth-name">Full Name</label>
+            <input type="text" id="auth-name" placeholder="e.g. Salma Bennani" />
+          </div>
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" required placeholder="client@dreamhome.ma" />
+          </div>
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" required placeholder="••••••••" />
+          </div>
+          <p class="auth-hint">Admin demo access: <code>admin@dreamhome.ma</code> / <code>admin123</code></p>
+          <button type="submit" class="btn btn-primary full-width" id="auth-submit-btn">Enter Atelier</button>
+        </form>
+      </div>
+
+      <div id="auth-logged-in-view" class="hidden">
+        <p class="eyebrow">AUTHENTICATED PROFILE</p>
+        <h3 id="profile-display-name">Client Name</h3>
+        <p id="profile-display-email" class="muted-text"></p>
+        <span class="role-pill" id="profile-display-role">Client</span>
+        <div class="profile-actions">
+          <button type="button" class="btn btn-outline full-width" id="logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal (Database CRUD & Order Ledger) -->
+  <div class="modal-backdrop hidden" id="admin-modal" role="dialog" aria-modal="true">
+    <div class="modal-card admin-modal-card">
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">DREAMHOME DB · LOCAL RELATIONAL STORE</p>
+          <h2>Atelier Admin Console</h2>
+        </div>
+        <div class="admin-header-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="reset-db-btn">Reset Seed DB</button>
+          <button type="button" class="modal-close" id="close-admin-btn" aria-label="Close Admin Console">&times;</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Add New Product Form -->
+        <form id="admin-add-form" class="admin-form-card">
+          <h3>Register New Piece</h3>
+          <div class="form-group">
+            <label for="new-title">Piece Name</label>
+            <input type="text" id="new-title" required placeholder="e.g. Taza Basalt Console" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="new-category">Category</label>
+              <select id="new-category">
+                <option value="Living">Living</option>
+                <option value="Lighting">Lighting</option>
+                <option value="Dining">Dining</option>
+                <option value="Surfaces">Surfaces</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-price">Base Price (MAD)</label>
+              <input type="number" id="new-price" required min="500" step="100" placeholder="18500" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="new-image">High-Res Image URL</label>
+            <input type="url" id="new-image" required placeholder="https://images.unsplash.com/..." />
+          </div>
+          <div class="form-group">
+            <label for="new-desc">Architectural Note</label>
+            <input type="text" id="new-desc" required placeholder="Hand-honed stone with brass reveal." />
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Commit to Database</button>
+        </form>
+
+        <!-- Live Inventory & Orders Table -->
+        <div class="admin-table-card">
+          <div class="admin-subtabs">
+            <button type="button" class="admin-subtab active" data-admin-tab="inventory">Inventory Records</button>
+            <button type="button" class="admin-subtab" data-admin-tab="orders">Commission Orders</button>
+          </div>
+
+          <div id="admin-inventory-panel" class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Piece</th>
+                  <th>Category</th>
+                  <th>Base Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="admin-orders-panel" class="table-scroll hidden">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Client</th>
+                  <th>Items</th>
+                  <th>Total (MAD)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
